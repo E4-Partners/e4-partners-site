@@ -24,7 +24,10 @@ function setLang(l) {
   document.querySelectorAll('[data-nl]').forEach(function (el) {
     var val = el.getAttribute('data-' + l);
     if (val === null) return;
+    // <meta> heeft geen inhoud, daar moet de vertaling in het content-attribuut.
     if (el.tagName === 'META') el.setAttribute('content', val);
+    // <title> loopt bewust mee in deze tak: innerHTML op een title zet document.title
+    // en vertaalt entiteiten (&amp; wordt &), wat textContent niet doet.
     else el.innerHTML = val;
   });
   document.documentElement.lang = l;
@@ -127,6 +130,33 @@ document.querySelectorAll('.acc-list').forEach(function (list) {
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   els.forEach(function (el) { io.observe(el); });
+
+  // Vangnet, en sloop dit net zomin als de check hierboven. De controle op
+  // boundingClientRect.top werkt alleen als de waarnemer uberhaupt meldt. Schiet
+  // een element tussen twee metingen door volledig voorbij - snel wielen, de
+  // scrollbalk slepen, End indrukken - dan gaat de verhouding van 0 naar 0 zonder
+  // de drempel van 0,12 te raken en komt er nooit een melding. Zulke blokken bleven
+  // permanent op opacity 0. Deze veeg loopt mee met het scrollen en onthult alsnog
+  // alles wat boven de viewport is beland.
+  var open = els.slice();
+  var gepland = false;
+  function veeg() {
+    gepland = false;
+    for (var i = open.length - 1; i >= 0; i--) {
+      var el = open[i];
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top >= 0) continue;
+      el.classList.add('is-visible');
+      io.unobserve(el);
+      open.splice(i, 1);
+    }
+    if (!open.length) window.removeEventListener('scroll', opScroll);
+  }
+  function opScroll() {
+    if (gepland) return;
+    gepland = true;
+    requestAnimationFrame(veeg);
+  }
+  window.addEventListener('scroll', opScroll, { passive: true });
 })();
 
 // Logostrip: dupliceer de set voor een naadloze marquee-loop
