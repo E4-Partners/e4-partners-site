@@ -161,19 +161,41 @@ Vaste formuleringen, overal hetzelfde:
 | Contactblok op elke pagina | "Vertel ons welk vraagstuk er speelt. We denken graag met je mee." |
 | Label berichtveld | "Welk vraagstuk speelt er?" |
 | Bevestiging na verzenden | "Goede zet, bedankt. We nemen snel contact op." |
-| Footer-tagline | "De juiste zet in recruitment" |
+| Footer-tagline | "De juiste zet in recruitment" (EN: "Recruitment with a strategic edge") |
 
-In het Engels luidt het contactblok overal: "Tell us what challenge you are facing.
-We'd love to think along."
+In het Engels luidt het contactblok overal: "Let us know what challenges you are
+facing, we would love to help." Schrijf "we would" voluit, niet "we'd".
 
-De dienstomschrijvingen staan op vier plekken (homepage-accordeon, dienstenkaarten,
-matrix-omschrijvingen, meta-descriptions) en zijn **woordelijk gelijk**. Wijzig je er
-één, wijzig ze dan alle vier.
+De Engelse slogan is **niet** de vertaling van de Nederlandse. In het Nederlands staat
+er "De juiste zet in recruitment", in het Engels "Recruitment with a strategic edge" -
+in de hero van de homepage en in de footer-tagline. Dit is in december 2026 zo besloten
+op voorstel van Karim: de schaakmetafoor blijft, maar subtiel.
+
+Elke dienst heeft **een** omschrijving, en die staat op vier plekken woordelijk gelijk:
+
+1. het accordeon op de homepage
+2. de dienstenkaart op `/diensten`
+3. de matrix-omschrijving op `/diensten`
+4. de `hero-sub` op de detailpagina van die dienst
+
+Wijzig je er een, wijzig ze dan alle vier. Twee plekken korten die omschrijving bewust
+in en hoeven dus **niet** woordelijk gelijk te zijn:
+
+- de kaarten onder "Overige diensten" tonen de **eerste zin** van de omschrijving
+- de `meta`-omschrijving is een korte samenvatting (richtlijn: onder 155 tekens)
 
 Woordkeuze: "oplossing" (niet "vorm" of "opening"), "behoefte", "vraagstuk" (niet "rol
 of vraag"), "geïntegreerd" (niet "embedded" — in het Nederlands; de Engelse tekst
 houdt "embedded"). Werving & Selectie gaat over **snelheid** op urgente vacatures, niet alleen
 over kwaliteit.
+
+In het Nederlands schrijven we **"no cure no pay"** zonder komma's, in het Engels
+**"no cure, no pay"** met komma. Niet "no-cure, no-pay" met streepjes. Uitzondering:
+in de opsomming van tariefmodellen in de algemene voorwaarden staat ook in het Engels
+"no cure no pay", anders leest de komma als een nieuw item in de rij.
+
+Apostrofs in de Engelse teksten zijn gewone apostrofs (`'`), niet `&rsquo;`.
+Aanhalingstekens rond de klantquotes zijn wel typografisch (`&ldquo;` / `&rdquo;`).
 
 ### Cases
 
@@ -324,7 +346,7 @@ bij een van de partners.
 
 ```
 E4 Partners
-Bingerweg 18F, 2031 JK Haarlem
+Bingerweg 18C, 2031 JK Haarlem
 info@e4partners.nl
 KvK 93449852
 ```
