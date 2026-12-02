@@ -216,7 +216,11 @@ in de browser en vergelijk met de bestaande (~4200 px² op een grote kaart).
 
 ### Links
 
-Alle interne links zijn root-relatief: `/diensten`, `/contact`.
+Alle interne links zijn root-relatief en eindigen op een slash: `/diensten/`,
+`/contact/`. Die slash is nodig: Netlify serveert mapadressen mét slash en stuurt
+`/diensten` met een 301 door naar `/diensten/`. Laat je hem weg, dan gaat elke
+interne klik langs een omleiding en wijst de canonical naar een adres dat doorstuurt.
+Canonicals, `og:url` en `sitemap.xml` gebruiken dezelfde vorm.
 Asset-verwijzingen zijn juist relatief: `../assets/…` afhankelijk van de mapdiepte.
 
 ### Afbeeldingen

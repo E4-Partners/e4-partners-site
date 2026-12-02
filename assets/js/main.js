@@ -97,8 +97,13 @@ document.querySelectorAll('.acc-list').forEach(function (list) {
   // Inhoudsblokken, niet hele secties: .g-sec heeft een eigen achtergrondkleur,
   // dus opacity:0 daarop laat de pagina erdoorheen schijnen (lichte flits op donker).
   // De quote-sectie staat er bewust niet in: die hoort er gewoon te staan.
+  // LET OP: zet hier niets in dat verborgen begint en pas later wordt uitgeklapt.
+  // .g-acc-body (de accordeonpanelen) stond hier en bleef daardoor op opacity 0:
+  // een dichtgeklapt paneel komt nooit in beeld, dus de observer vuurt er nooit op,
+  // en wie daarna zo'n dienst openklapte kreeg een leeg vak. De .acc-list eromheen
+  // onthult het hele blok al.
   var sel = [
-    '.g-head', '.g-block', '.g-person', '.g-services-media', '.g-acc-body',   // redesign
+    '.g-head', '.g-block', '.g-person', '.g-services-media',                  // redesign
     '.service-card', '.team-card', '.testi-card', '.case-card', '.stat',      // overige pagina's
     '.info-card', '.detail-text', '.acc-list', '.mx-body', '.contact-form',
     '.about-left', '.cta-left', '.cta-right', '.logos', '.related-services h2'
