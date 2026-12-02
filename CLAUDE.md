@@ -164,7 +164,9 @@ Vaste formuleringen, overal hetzelfde:
 | Footer-tagline | "De juiste zet in recruitment" (EN: "Recruitment with a strategic edge") |
 
 In het Engels luidt het contactblok overal: "Let us know what challenges you are
-facing, we would love to help." Schrijf "we would" voluit, niet "we'd".
+facing. We would love to help." Schrijf "we would" voluit, niet "we'd", en houd het
+twee zinnen - net als het Nederlands. Op de contactpagina staat alleen de eerste zin,
+in beide talen.
 
 De Engelse slogan is **niet** de vertaling van de Nederlandse. In het Nederlands staat
 er "De juiste zet in recruitment", in het Engels "Recruitment with a strategic edge" -
