@@ -1,4 +1,4 @@
-# E4 Partners — website
+# E4 Partners - website
 
 Statische marketingsite voor E4 Partners, een recruitmentbureau in Haarlem (NL) dat
 organisaties in alle sectoren bedient. Tien pagina's, tweetalig NL/EN.
@@ -6,7 +6,7 @@ organisaties in alle sectoren bedient. Tien pagina's, tweetalig NL/EN.
 > **Geen sectorspecialisme.** E4 bedient organisaties in elke sector. Noem in de copy
 > geen specifieke branche als specialisme.
 
-Dit bestand is de context voor iedereen — mens of AI — die aan deze site werkt.
+Dit bestand is de context voor iedereen - mens of AI - die aan deze site werkt.
 Lees het voordat je wijzigingen maakt: er staan keuzes in die bewust zo zijn.
 
 ---
@@ -19,7 +19,7 @@ Dit is een expliciete keuze om het onderhoud laagdrempelig te houden.
 
 Enige externe resource: Google Fonts (Inter Tight, Inter, Noto Sans Symbols 2).
 
-**Lokaal draaien** — moet via een server, want alle interne links zijn root-relatief:
+**Lokaal draaien** - moet via een server, want alle interne links zijn root-relatief:
 
 ```bash
 cd "E4 Partners Site"
@@ -62,14 +62,14 @@ Een HTML-bestand rechtstreeks vanaf schijf openen werkt niet: `/diensten` resolv
 ```
 
 **Let op:** nav- en footer-markup staat in élk HTML-bestand herhaald (geen templating).
-Wijzig je daar iets, dan moet dat in alle tien de bestanden — gebruik zoek-en-vervang.
+Wijzig je daar iets, dan moet dat in alle tien de bestanden - gebruik zoek-en-vervang.
 
 ---
 
 ## 3. Design system
 
 Alle kleuren lopen via CSS-variabelen in `:root` (`assets/css/styles.css`).
-**Hardcode nooit hexwaarden** — gebruik de tokens.
+**Hardcode nooit hexwaarden** - gebruik de tokens.
 
 ```css
 --bg:          #0B1628   /* inkt-navy: hero, donkere secties, footer */
@@ -88,7 +88,7 @@ Alle kleuren lopen via CSS-variabelen in `:root` (`assets/css/styles.css`).
 **Palet:** inkt-navy + crème-wit met staalnavy als accent. De keuze voor navy is na
 meerdere rondes bewust gemaakt. Introduceer geen extra kleur zonder overleg.
 
-**Vorm — vaste keuzes, overal hetzelfde:**
+**Vorm - vaste keuzes, overal hetzelfde:**
 - `--radius: 16px` voor alle blokken, foto's, kaarten en invoervelden
 - `--pill: 999px` voor knoppen, tags, chips en tabs
 - Secties zijn altijd volle breedte (donker of licht) en nooit zelf afgerond
@@ -97,25 +97,28 @@ meerdere rondes bewust gemaakt. Introduceer geen extra kleur zonder overleg.
 **Typografie:** Inter Tight voor koppen (`--disp`), Inter voor lopende tekst (`--font`).
 Koppen: medium (500), zinsbouw, strak gespatieerd. Beide gratis via Google Fonts, dus
 geen licentie nodig en voor elke bezoeker hetzelfde beeld. Wil je ooit een ander font,
-dan zijn alleen `--disp` en `--font` in `:root` nodig — alle typografie loopt daarlangs.
+dan zijn alleen `--disp` en `--font` in `:root` nodig - alle typografie loopt daarlangs.
 
 **Schaken als knipoog:** zetnotatie in de werkwijze en de "Goede zet"-bevestiging.
 De hero toont een schaakbord (`hero.jpg`, op alle tien de pagina's dezelfde foto).
 Houd de verwijzing subtiel.
 
-> `og-image.jpg` sluit nog niet aan op de hero. Wie de social preview wil laten
-> matchen, maakt daar een uitsnede van `hero.jpg` van (1200×630).
+`og-image.jpg` is een uitsnede van `hero.jpg` (1200×630), gesneden op dezelfde
+hoogte als de hero zelf: `center 35%`, dus een 2000×1050 venster dat 99px onder de
+bovenkant begint. Wissel je de hero, maak dan ook de og-image opnieuw en geef beide
+een nieuw versienummer - social media cachet de preview per URL en ververst die uit
+zichzelf niet.
 
 **Beeld: foto's staan in kleur, logo's in grijstinten.** Sinds oktober 2026 staan alle
-foto's — de partnerportretten, de dienstfoto's, de sfeerfoto's op de homepage en Over
-ons — gewoon in kleur. Eerder lag er een `filter: grayscale(1)` overheen; dat is er
+foto's - de partnerportretten, de dienstfoto's, de sfeerfoto's op de homepage en Over
+ons - gewoon in kleur. Eerder lag er een `filter: grayscale(1)` overheen; dat is er
 bewust afgehaald. Zet het niet terug zonder overleg.
 
 De **klantlogo's** blijven wél grijs, in de marquee op de homepage en op de
 cases-pagina. Veertien merklogo's in hun eigen kleuren naast elkaar wordt rommelig en
 trekt de aandacht weg van de tekst.
 
-Foto's zijn 2000px breed op kwaliteit 80 — de breedbeeldfoto's op de dienstpagina's
+Foto's zijn 2000px breed op kwaliteit 80 - de breedbeeldfoto's op de dienstpagina's
 staan tot 1240px in beeld, dus met minder resolutie ogen ze zichtbaar zacht op een
 scherp scherm. Het verschil in bestandsgrootte tussen kwaliteit 68 en 80 is klein,
 want het gewicht zit in de resolutie.
@@ -147,11 +150,19 @@ gezet in plaats van de inhoud.
 > Nederlands staan in EN-modus. Dat is eerder misgegaan met de dienstnaam
 > "Werving & Selectie" (EN: "Permanent Recruitment").
 
-`<title>`-tags worden **niet** vertaald — bewuste beperking van de huidige opzet.
+Dat geldt ook voor de `<head>`: `<title>`, `og:title`, `og:description` en `og:locale`
+dragen alle vier allebei de attributen. De `<title>` loopt mee in de gewone tak van
+`setLang` en niet in de `<meta>`-tak: `innerHTML` op een `<title>` zet `document.title`
+en vertaalt entiteiten, wat `textContent` niet doet. `og:locale` wisselt tussen `nl_NL`
+en `en_GB` - de Engelse teksten zijn Brits gespeld ("optimise", "organisation").
+
+> Let op: de taal wisselt pas als `main.js` draait. Een crawler die de pagina zonder
+> JavaScript ophaalt ziet altijd het Nederlands. Dat is een bewuste grens van deze
+> opzet: één adres per pagina, geen aparte `/en/`-tak.
 
 ### Tone of voice
 
-De hele site spreekt de lezer aan met **"je"** en **"jouw"** — persoonlijk, informeel,
+De hele site spreekt de lezer aan met **"je"** en **"jouw"** - persoonlijk, informeel,
 geen "u". Alleen het privacybeleid houdt de juridische u-vorm aan.
 
 Vaste formuleringen, overal hetzelfde:
@@ -187,7 +198,7 @@ in en hoeven dus **niet** woordelijk gelijk te zijn:
 - de `meta`-omschrijving is een korte samenvatting (richtlijn: onder 155 tekens)
 
 Woordkeuze: "oplossing" (niet "vorm" of "opening"), "behoefte", "vraagstuk" (niet "rol
-of vraag"), "geïntegreerd" (niet "embedded" — in het Nederlands; de Engelse tekst
+of vraag"), "geïntegreerd" (niet "embedded" - in het Nederlands; de Engelse tekst
 houdt "embedded"). Werving & Selectie gaat over **snelheid** op urgente vacatures, niet alleen
 over kwaliteit.
 
@@ -210,7 +221,7 @@ inclusief de bijbehorende CSS en de JS-module. Komen er cases bij, voeg dan gewo
 `<article class="case-card">` toe en houd het ritme aan.
 
 Logo's in de kaarten zijn genormaliseerd op **gelijk vlak**, niet op gelijke hoogte.
-Een breed woordmerk op dezelfde hoogte als een vierkant beeldmerk oogt veel zwaarder —
+Een breed woordmerk op dezelfde hoogte als een vierkant beeldmerk oogt veel zwaarder -
 daarom heeft Follo een eigen hoogte. Voeg je een logo toe, meet dan `width × height`
 in de browser en vergelijk met de bestaande (~4200 px² op een grote kaart).
 
@@ -236,7 +247,7 @@ terugkerende bezoekers de oude foto uit hun cache zien. Hetzelfde geldt voor
 
 ## 5. De drie diensten
 
-Gepresenteerd in deze volgorde — overal op de site consistent aanhouden
+Gepresenteerd in deze volgorde - overal op de site consistent aanhouden
 (accordion, dienstenkaarten, matrix-tabs, footer, "overige diensten"):
 
 | # | Dienst | Slug | Tariefmodel |
@@ -253,8 +264,8 @@ Vijf factoren waarop de diensten scoren. Waarden staan in `main.js` als `VALS`
 1. Vacaturevolume
 2. Integratie in je organisatie
 3. Snelheid van impact
-4. Continuïteit — van de wervingskracht, niet van de plaatsing
-5. Kosten per hire — **hoog betekent hier duurder**, niet beter
+4. Continuïteit - van de wervingskracht, niet van de plaatsing
+5. Kosten per hire - **hoog betekent hier duurder**, niet beter
 
 ```js
 var VALS = { rpo: [75,60,25,90,20], ir: [75,95,80,50,50], ws: [20,10,80,25,80] };
@@ -264,7 +275,7 @@ var VALS = { rpo: [75,60,25,90,20], ir: [75,95,80,50,50], ws: [20,10,80,25,80] }
 > op *Kosten per hire*, waar hoog duurder betekent. Bewuste keuze: liever eerlijk over
 > de prijs dan een as omdraaien.
 
-De matrix opent standaard op RPO (de eerste dienst) — onderaan diezelfde module staat
+De matrix opent standaard op RPO (de eerste dienst) - onderaan diezelfde module staat
 `select('rpo')`. Wijzig je de dienstenvolgorde, pas dan ook die regel aan.
 
 **Ontwerpprincipe:** elke dienst scoort ergens hoog, zodat de matrix als profiel leest
@@ -297,7 +308,7 @@ if (e.isIntersecting || e.boundingClientRect.top < 0) { … }
 Zonder `e.boundingClientRect.top < 0` blijven secties die je voorbij scrolt (of
 voorbijspringt) **permanent onzichtbaar** op `opacity: 0`. Dit was een echte bug.
 
-De `.reveal`-class wordt door JS toegevoegd, niet in de HTML — zonder JS blijft alle
+De `.reveal`-class wordt door JS toegevoegd, niet in de HTML - zonder JS blijft alle
 content dus gewoon zichtbaar. Houd dat zo.
 
 ---
@@ -340,7 +351,7 @@ ververst, en ziet niets. Altijd `Cmd + Shift + R`.
 van HEIC/JPG verschillend. Een foto die in de terminal liggend lijkt, kan in de browser
 staand renderen. Controleer nieuwe foto's altijd in de browser, niet alleen op afmetingen.
 
-**Root-relatieve links.** Zie sectie 1 — altijd via een lokale server draaien.
+**Root-relatieve links.** Zie sectie 1 - altijd via een lokale server draaien.
 
 **Originele foto's zitten niet in de repo.** De hoge-resolutie bronbestanden staan
 buiten het project. Nodig je een andere uitsnede of een groter formaat, vraag ze op
@@ -362,7 +373,7 @@ KvK 93449852
 
 Partners: Gerard Kock, Karim Elbaz, Jens Winkel.
 
-De naam verwijst naar de schaakopening e4 — "de juiste openingszet". Die metafoor
+De naam verwijst naar de schaakopening e4 - "de juiste openingszet". Die metafoor
 komt terug in de copy ("De juiste zet in recruitment", "Goede zet, bedankt").
 
 ---
