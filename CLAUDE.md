@@ -299,7 +299,7 @@ Alles vanilla, geen libraries. Modules, in volgorde:
 | Scroll-reveal | IntersectionObserver, faded elementen in |
 | Logo-marquee | dupliceert de logoset voor een naadloze loop |
 
-### Scroll-reveal: sloop deze check niet
+### Scroll-reveal: sloop deze twee dingen niet
 
 ```js
 if (e.isIntersecting || e.boundingClientRect.top < 0) { … }
@@ -307,6 +307,18 @@ if (e.isIntersecting || e.boundingClientRect.top < 0) { … }
 
 Zonder `e.boundingClientRect.top < 0` blijven secties die je voorbij scrolt (of
 voorbijspringt) **permanent onzichtbaar** op `opacity: 0`. Dit was een echte bug.
+
+Daarónder staat een veeg die meeluistert met het scrollen. Die is net zo nodig, want
+de check hierboven werkt alleen als de IntersectionObserver überhaupt meldt. Schiet een
+element tussen twee metingen door volledig voorbij - snel wielen, de scrollbalk slepen,
+End indrukken - dan gaat de verhouding van 0 naar 0 zonder de drempel van 0,12 te raken
+en komt die melding nooit. Drie blokken op de homepage bleven zo zwart. De veeg haalt
+zichzelf weg zodra alles zichtbaar is.
+
+Zet in de selector ook **nooit** iets dat verborgen begint en pas later wordt uitgeklapt.
+`.g-acc-body` (de accordeonpanelen) stond er een tijd in: een dichtgeklapt paneel komt
+nooit in beeld, dus de observer vuurt er nooit op, en wie zo'n dienst daarna openklapte
+kreeg een leeg vak. Dat stond live. De `.acc-list` eromheen onthult het hele blok al.
 
 De `.reveal`-class wordt door JS toegevoegd, niet in de HTML - zonder JS blijft alle
 content dus gewoon zichtbaar. Houd dat zo.
