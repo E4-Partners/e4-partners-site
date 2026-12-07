@@ -48,21 +48,56 @@ function showFormSuccess(form) {
 // netlify-honeypot uit de HTML. Lokaal werkt het dan wel en live niet, en dan
 // doet het formulier een gewone POST - de bezoeker verlaat de pagina en ziet
 // de bevestiging nooit. Het form-name-veld blijft wel staan.
+// Mislukt het verzenden, dan zeggen we dat ook. Eerder verscheen de bevestiging
+// altijd, ook bij een fout: de bezoeker dacht dat het bericht was aangekomen en
+// wij kregen het nooit. fetch gooit alleen bij een netwerkfout, dus een 404 of
+// 500 van Netlify moet apart worden afgevangen via res.ok.
+function showFormError(form) {
+  var err = form.parentNode.querySelector('.form-error');
+  if (!err) {
+    err = document.createElement('p');
+    err.className = 'form-error';
+    err.setAttribute('role', 'alert');
+    var mail = '<a href="mailto:info@e4partners.nl">info@e4partners.nl</a>';
+    err.setAttribute('data-nl', 'Verzenden is niet gelukt. Probeer het opnieuw of mail ons op ' + mail + '.');
+    err.setAttribute('data-en', 'Sending failed. Please try again or email us at ' + mail + '.');
+    form.parentNode.insertBefore(err, form.nextSibling);
+  }
+  err.innerHTML = err.getAttribute('data-' + lang);
+  err.hidden = false;
+}
 document.querySelectorAll('input[name="form-name"]').forEach(function (veld) {
   var form = veld.form || veld.closest('form');
   if (!form) return;
+  var knop = form.querySelector('[type="submit"]');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var oud = form.parentNode.querySelector('.form-error');
+    if (oud) oud.hidden = true;
+    if (knop) knop.disabled = true;
     var body = new URLSearchParams(new FormData(form)).toString();
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-      .then(function () { showFormSuccess(form); })
-      .catch(function () { showFormSuccess(form); });
+      .then(function (res) {
+        if (!res.ok) throw new Error('status ' + res.status);
+        showFormSuccess(form);
+      })
+      .catch(function () {
+        if (knop) knop.disabled = false;
+        showFormError(form);
+      });
   });
 });
 
 // Diensten-accordion (homepage): één rij tegelijk open
 document.querySelectorAll('.acc-list').forEach(function (list) {
   var items = list.querySelectorAll('.acc-item');
+  // aria-expanded vertelt een schermlezer of een rij open of dicht staat.
+  function sync() {
+    items.forEach(function (o) {
+      var r = o.querySelector('.acc-row');
+      if (r) r.setAttribute('aria-expanded', o.classList.contains('open') ? 'true' : 'false');
+    });
+  }
   items.forEach(function (it, idx) {
     if (idx === 0) it.classList.add('open');
     var row = it.querySelector('.acc-row');
@@ -70,8 +105,10 @@ document.querySelectorAll('.acc-list').forEach(function (list) {
       var wasOpen = it.classList.contains('open');
       items.forEach(function (o) { o.classList.remove('open'); });
       if (!wasOpen) it.classList.add('open');
+      sync();
     });
   });
+  sync();
 });
 
 // Diensten-matrix (factor-plot): klik een dienst, factoren schuiven mee

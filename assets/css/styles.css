@@ -266,6 +266,7 @@ nav.scrolled { background: color-mix(in srgb, var(--bg) 92%, transparent); backd
 .cta { align-items: center; }
 .g-cta .g-head { margin-bottom: 28px; }
 .cta h2 { margin-bottom: 0; }
+.cta-left .cta-body { margin-top: 20px; margin-bottom: 0; }
 .cta-body { font-size: 16px; line-height: 1.7; color: color-mix(in srgb, var(--fg) 72%, transparent); margin-bottom: 24px; }
 .cta-direct { display: flex; gap: 22px; flex-wrap: wrap; }
 .cta-direct a { color: var(--fg); font-weight: 700; border-bottom: 2px solid var(--accent-glow); padding-bottom: 2px; }
@@ -290,6 +291,10 @@ nav.scrolled { background: color-mix(in srgb, var(--bg) 92%, transparent); backd
 .form-success::before { content: "\2713\00a0\00a0"; }
 .cta .form-success, .g-cta .form-success { color: var(--fg); }
 .contact-section .form-success { color: var(--on-light); }
+/* Foutmelding als verzenden mislukt. Geen eigen kleur: het palet kent geen rood. */
+.form-error { font-size: 15px; line-height: 1.6; font-weight: 600; margin-top: 16px; color: var(--fg); }
+.form-error a { text-decoration: underline; text-underline-offset: 3px; }
+.contact-section .form-error { color: var(--on-light); }
 
 /* ============ DIENSTENOVERZICHT + "OVERIGE DIENSTEN" ============ */
 .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -454,7 +459,7 @@ nav.scrolled { background: color-mix(in srgb, var(--bg) 92%, transparent); backd
 .legal-content h2 { font-size: calc(40px * var(--disp-scale)); margin: 44px 0 12px; }
 .legal-content h2:first-child { margin-top: 0; }
 .legal-content p { font-size: 16px; line-height: 1.8; color: var(--text-dark); margin-bottom: 14px; }
-.notice-banner { background: var(--white); border: 1px solid var(--line-light); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 40px; font-size: 14px; line-height: 1.6; color: var(--text-dark); }
+.legal-content p a:not(.btn-primary) { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ============ FOOTER ============ */
 footer { background: var(--bg); color: var(--fg); border-top: 1px solid var(--line); padding: 56px var(--pad-x) 0; }
@@ -483,7 +488,7 @@ footer { background: var(--bg); color: var(--fg); border-top: 1px solid var(--li
      vielen in 16:9 half buiten beeld. Alleen het meescrollen gaat eruit. */
   .g-services-media { position: relative; top: 0; }
   .g-steps ol { grid-template-columns: 1fr 1fr; }
-  .services-grid, .team-grid, .g-team-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
   .mx-body { grid-template-columns: 1fr; gap: 32px; }
   .case-card.big { grid-template-columns: 1fr; gap: 20px; }
   .footer-grid { grid-template-columns: repeat(3, 1fr); }
@@ -520,3 +525,8 @@ footer { background: var(--bg); color: var(--fg); border-top: 1px solid var(--li
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .marquee, .g-hero-bg, .hero-bg { animation: none !important; }
 }
+
+/* ============ SKIP-LINK ============ */
+/* Alleen zichtbaar bij toetsenbordfocus: springt over de navigatie naar de inhoud. */
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 300; padding: 10px 18px; border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }

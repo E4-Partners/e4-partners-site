@@ -36,6 +36,7 @@ Een HTML-bestand rechtstreeks vanaf schijf openen werkt niet: `/diensten` resolv
 ```
 .
 ├── index.html                              homepage
+├── 404.html                                foutpagina (noindex)
 ├── CLAUDE.md                               dit bestand
 ├── netlify.toml                            build- en headerinstellingen
 ├── sitemap.xml, robots.txt
@@ -56,13 +57,22 @@ Een HTML-bestand rechtstreeks vanaf schijf openen werkt niet: `/diensten` resolv
 │   └── werving-selectie/
 ├── over-ons/                               team + strategieblok
 ├── contact/                                formulier + gegevens
-├── cases/                                  4 klantquotes
+├── cases/                                  6 klantquotes
 ├── privacybeleid/                          noindex
 └── algemene-voorwaarden/                   noindex
 ```
 
 **Let op:** nav- en footer-markup staat in élk HTML-bestand herhaald (geen templating).
-Wijzig je daar iets, dan moet dat in alle tien de bestanden - gebruik zoek-en-vervang.
+Wijzig je daar iets, dan moet dat in alle tien de bestanden én in `404.html` - gebruik
+zoek-en-vervang.
+
+**Vaste opbouw van elke pagina:** direct na `<body>` staat de skip-link (`.skip-link`,
+alleen zichtbaar bij toetsenbordfocus), dan de nav en het mobiele menu, en alles tussen
+het menu en de footer zit in `<main id="main">`. Houd dat aan bij een nieuwe pagina.
+
+**`404.html`** staat in de root en wordt door Netlify vanzelf getoond bij een adres dat
+niet bestaat. Omdat die pagina op elke mapdiepte kan verschijnen, zijn de
+asset-verwijzingen daar root-relatief (`/assets/…`) en niet `../assets/…`.
 
 ---
 
@@ -212,9 +222,14 @@ Aanhalingstekens rond de klantquotes zijn wel typografisch (`&ldquo;` / `&rdquo;
 
 ### Cases
 
-Vier echte klantquotes, in het ritme groot – twee klein – groot. De laatste kaart heeft
-de class `mirror`: logo en bron staan rechts, het citaat links. Dat geeft de reeks ritme
-zonder dat de DOM-volgorde verandert; op mobiel draait de spiegeling vanzelf terug.
+Zes echte klantquotes: eerst vier grote kaarten onder elkaar, daarna twee kleine naast
+elkaar. De tweede en vierde grote kaart hebben de class `mirror`: logo en bron staan
+rechts, het citaat links. Dat geeft de reeks ritme zonder dat de DOM-volgorde verandert;
+op mobiel draait de spiegeling vanzelf terug.
+
+Een functietitel onder een quote krijgt beide taalattributen als die vertaalbaar is
+("Operationeel Directeur" / "Operations Director"). Namen en Engelstalige titels als
+"CEO" niet.
 
 De placeholderkaarten en de knop "Bekijk meer cases" zijn in oktober 2026 verwijderd,
 inclusief de bijbehorende CSS en de JS-module. Komen er cases bij, voeg dan gewoon een
@@ -293,8 +308,8 @@ Alles vanilla, geen libraries. Modules, in volgorde:
 | Scroll-nav | `nav.scrolled` na 80px scroll (transparant → donker navy) |
 | Mobiel menu | hamburger opent overlay; `z-index: 200` boven de nav (100) |
 | Taalwissel | `data-nl`/`data-en`, bewaard in localStorage |
-| Formulieren | inline POST naar Netlify + bevestiging in beeld |
-| Diensten-accordion | homepage, één rij tegelijk open |
+| Formulieren | inline POST naar Netlify + bevestiging of foutmelding in beeld |
+| Diensten-accordion | homepage, één rij tegelijk open; zet `aria-expanded` |
 | Dienstenmatrix | `/diensten`, tabs verschuiven de stippen |
 | Scroll-reveal | IntersectionObserver, faded elementen in |
 | Logo-marquee | dupliceert de logoset voor een naadloze loop |
@@ -335,7 +350,7 @@ Drie formulieren, elk met een **unieke naam** en een honeypot (`bot-field`):
 | `contact-home` | CTA onderaan homepage |
 | `contact-cases` | CTA onderaan cases |
 
-Ze werken **pas na deploy op Netlify**. Lokaal gebeurt er niets bij verzenden.
+Ze werken **pas na deploy op Netlify**. Lokaal verschijnt bij verzenden de foutmelding.
 Bevestigingstekst: "Goede zet, bedankt. We nemen snel contact op."
 
 > **Formulierdetectie moet apart aangezet worden** in Netlify onder
@@ -348,6 +363,13 @@ Bevestigingstekst: "Goede zet, bedankt. We nemen snel contact op."
 > niet op `data-netlify`. Doe je dat laatste toch, dan werkt het formulier lokaal
 > prima en live niet: de bezoeker verlaat de pagina en ziet de bevestiging nooit.
 > Dit is in oktober 2026 een keer live misgegaan.
+
+> **Mislukt het verzenden, dan krijgt de bezoeker een foutmelding** met het
+> e-mailadres, en blijft het formulier staan. `main.js` controleert daarvoor `res.ok`:
+> `fetch` gooit alleen bij een netwerkfout, niet bij een 404 of 500. Eerder verscheen
+> "Goede zet, bedankt" ook als het bericht nooit was aangekomen. Haal die controle
+> niet weg. Lokaal zie je daardoor altijd de foutmelding - dat klopt, want de lokale
+> server neemt geen formulieren aan.
 
 Build- en headerinstellingen staan in `netlify.toml`: geen build command, publish
 directory `.`. Die waarden winnen van wat er in de Netlify-interface staat.
